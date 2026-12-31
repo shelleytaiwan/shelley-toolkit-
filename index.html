@@ -235,29 +235,35 @@
     footer p{ font-size: min(1.7vw, 1.7vh); font-size: min(1.7vw, 1.7dvh); }
   }
 
-  /* 電腦桌面（滑鼠操作）：內容放大到畫面約 65% 寬，手機／iPad 不受影響 */
+  /* 電腦桌面（滑鼠操作）：內容約畫面 60% 寬，整頁一屏放下、上下留白，
+     圓圈與字體同時受 vw／vh 雙重約束，手機／iPad 不受影響 */
   @media (hover: hover) and (pointer: fine) and (min-width: 1025px){
+    body{ padding-inline: 0; }
     .page{
       max-width: none;
-      width: 68vw;
-      padding-block: clamp(48px, 7vh, 88px) clamp(48px, 7vh, 88px);
-      gap: clamp(44px, 6vh, 72px);
+      width: 60vw;
+      min-height: 100vh;  min-height: 100dvh;
+      padding-block: 2.5vh;  padding-block: 2.5dvh;
+      gap: 1.8vh;  gap: 1.8dvh;
+      justify-content: center;
     }
-    .kicker{ font-size: clamp(14px, 1.1vw, 18px); }
-    h1{ font-size: clamp(48px, 4.2vw, 68px); }
-    .subtitle{ font-size: clamp(16px, 1.25vw, 20px); }
+    header{ gap: 0.7vh;  gap: 0.7dvh; }
+    .kicker{ font-size: min(0.9vw, 1.7vh);  font-size: min(0.9vw, 1.7dvh);  line-height: 1.25; }
+    h1{ font-size: min(3vw, 5.4vh);  font-size: min(3vw, 5.4dvh);  line-height: 1.25; }
+    .subtitle{ font-size: min(1vw, 1.9vh);  font-size: min(1vw, 1.9dvh);  line-height: 1.25; }
     .rings-grid{
-      --gap: 3.5vw;
-      --circle: min(19vw, 34vh, 480px);
-      max-width: calc(var(--circle) * 3 + var(--gap) * 2);
-      row-gap: clamp(40px, 5.5vh, 64px);
+      --gap: 3.75vw;
+      --circle: min(17.5vw, 29.5vh);  --circle: min(17.5vw, 29.5dvh);
+      width: 100%;
+      max-width: none;
+      row-gap: 2vh;  row-gap: 2dvh;
     }
-    .ring-item{ gap: 18px; }
+    .ring-item{ gap: 1.2vh;  gap: 1.2dvh; }
     .circle{ border-width: 4px; }
-    .label .title{ font-size: clamp(20px, 1.7vw, 27px); }
-    .label .url{ font-size: clamp(14px, 1.1vw, 18px); }
-    footer{ max-width: calc(min(19vw, 34vh, 480px) * 3 + 3.5vw * 2); }
-    footer p{ font-size: clamp(14px, 1.05vw, 17px); }
+    .label .title{ font-size: min(1.35vw, 2.4vh);  font-size: min(1.35vw, 2.4dvh);  line-height: 1.25; }
+    .label .url{ font-size: min(0.95vw, 1.8vh);  font-size: min(0.95vw, 1.8dvh);  line-height: 1.25; }
+    footer{ max-width: none; padding-top: 1.2vh;  padding-top: 1.2dvh; }
+    footer p{ font-size: min(0.9vw, 1.7vh);  font-size: min(0.9vw, 1.7dvh);  line-height: 1.25; }
   }
 </style>
 
