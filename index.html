@@ -234,6 +234,31 @@
     footer{ max-width: none; padding-top: 1.6vh; padding-top: 1.6dvh; }
     footer p{ font-size: min(1.7vw, 1.7vh); font-size: min(1.7vw, 1.7dvh); }
   }
+
+  /* 電腦桌面（滑鼠操作）：內容放大到畫面約 65% 寬，手機／iPad 不受影響 */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1025px){
+    .page{
+      max-width: none;
+      width: 68vw;
+      padding-block: clamp(48px, 7vh, 88px) clamp(48px, 7vh, 88px);
+      gap: clamp(44px, 6vh, 72px);
+    }
+    .kicker{ font-size: clamp(14px, 1.1vw, 18px); }
+    h1{ font-size: clamp(48px, 4.2vw, 68px); }
+    .subtitle{ font-size: clamp(16px, 1.25vw, 20px); }
+    .rings-grid{
+      --gap: 3.5vw;
+      --circle: min(19vw, 34vh, 480px);
+      max-width: calc(var(--circle) * 3 + var(--gap) * 2);
+      row-gap: clamp(40px, 5.5vh, 64px);
+    }
+    .ring-item{ gap: 18px; }
+    .circle{ border-width: 4px; }
+    .label .title{ font-size: clamp(20px, 1.7vw, 27px); }
+    .label .url{ font-size: clamp(14px, 1.1vw, 18px); }
+    footer{ max-width: calc(min(19vw, 34vh, 480px) * 3 + 3.5vw * 2); }
+    footer p{ font-size: clamp(14px, 1.05vw, 17px); }
+  }
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
